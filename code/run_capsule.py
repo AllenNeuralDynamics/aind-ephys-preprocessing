@@ -420,6 +420,11 @@ def run() -> None:
 
                         # use compute motion
                         try:
+                            # compute_motion estimates noise levels from unseeded random chunks: cache seeded ones
+                            # on the recording first so peak detection (and the removed edge channels) is reproducible
+                            si.get_noise_levels(
+                                recording_bin_c, return_in_uV=False, random_slices_kwargs=dict(seed=0)
+                            )
                             motion = spre.compute_motion(
                                 recording_bin_c,
                                 preset=preset,
