@@ -387,6 +387,7 @@ def run() -> None:
                 if not skip_processing:
                     # Saving and motion correction are common to the "standard" and "custom" preprocessing pipelines
                     recording_bin = recording_processed.save(folder=preprocessing_output_folder)
+                    recording_bin = spre.drop_page_cache(recording_bin)
 
                     # Motion correction
                     recording_corrected = None
